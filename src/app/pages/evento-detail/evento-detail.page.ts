@@ -100,4 +100,4 @@ export class EventoDetailPage implements OnInit {
     await alert.present();
   }
 }
-//Hola
+//Hola como 
