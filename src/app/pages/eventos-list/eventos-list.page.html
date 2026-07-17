@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Eventos académicos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div *ngIf="cargando" class="ion-text-center ion-padding">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando eventos...</p>
+  </div>
+
+  <ion-list *ngIf="!cargando">
+    <ion-item *ngFor="let evento of eventos" button (click)="verDetalle(evento)">
+      <ion-label>
+        <h2>{{ evento.titulo }}</h2>
+        <p>{{ evento.fecha }} · {{ evento.hora }} · {{ evento.lugar }}</p>
+        <ion-badge color="tertiary">{{ evento.tipo }}</ion-badge>
+      </ion-label>
+    </ion-item>
+
+    <ion-item *ngIf="eventos.length === 0">
+      <ion-label class="ion-text-center">No hay eventos registrados todavía.</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button routerLink="/eventos/nuevo">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/eventos"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle del evento</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div *ngIf="cargando" class="ion-text-center">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <div *ngIf="!cargando && !evento" class="ion-text-center">
+    <p>No se encontró el evento solicitado.</p>
+  </div>
+
+  <ion-list *ngIf="!cargando && evento">
+    <ion-item>
+      <ion-label position="stacked">Título</ion-label>
+      <ion-input [(ngModel)]="evento.titulo" [readonly]="!editando"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Descripción</ion-label>
+      <ion-textarea [(ngModel)]="evento.descripcion" [readonly]="!editando"></ion-textarea>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Fecha</ion-label>
+      <ion-input type="date" [(ngModel)]="evento.fecha" [readonly]="!editando"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Hora</ion-label>
+      <ion-input type="time" [(ngModel)]="evento.hora" [readonly]="!editando"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Lugar</ion-label>
+      <ion-input [(ngModel)]="evento.lugar" [readonly]="!editando"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Tipo</ion-label>
+      <ion-input [(ngModel)]="evento.tipo" [readonly]="!editando"></ion-input>
+    </ion-item>
+  </ion-list>
+
+  <div *ngIf="!cargando && evento" class="ion-margin-top">
+    <ion-button expand="block" *ngIf="!editando" (click)="activarEdicion()">Editar</ion-button>
+    <ion-button expand="block" color="success" *ngIf="editando" (click)="guardarCambios()">
+      Guardar cambios
+    </ion-button>
+    <ion-button expand="block" color="danger" fill="outline" (click)="eliminarEvento()">
+      Eliminar evento
+    </ion-button>
+  </div>
+</ion-content>

@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/eventos"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nuevo evento</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list>
+    <ion-item>
+      <ion-label position="stacked">Título *</ion-label>
+      <ion-input [(ngModel)]="evento.titulo" placeholder="Ej. Conferencia de IA"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Descripción</ion-label>
+      <ion-textarea [(ngModel)]="evento.descripcion" placeholder="Descripción breve"></ion-textarea>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Fecha *</ion-label>
+      <ion-input type="date" [(ngModel)]="evento.fecha"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Hora *</ion-label>
+      <ion-input type="time" [(ngModel)]="evento.hora"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Lugar *</ion-label>
+      <ion-input [(ngModel)]="evento.lugar" placeholder="Ej. Auditorio Principal"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Tipo *</ion-label>
+      <ion-input [(ngModel)]="evento.tipo" placeholder="Ej. Conferencia, Taller, Seminario..."></ion-input>
+    </ion-item>
+  </ion-list>
+
+  <ion-button
+    expand="block"
+    class="ion-margin-top"
+    [disabled]="!formValido || guardando"
+    (click)="guardar()"
+  >
+    {{ guardando ? 'Guardando...' : 'Registrar evento' }}
+  </ion-button>
+</ion-content>
